@@ -25,10 +25,21 @@ graph LR
     W -->|SQL| DB[(PostgreSQL)]
 ```
 
-## Pendiente de decidir 
-- Estrategia multi-tenant: tenant_id en cada tabla vs schema-por-tenant.
-- Cómo se modela la auditoría (custom vs spatie/laravel-activitylog).
-- Cómo se modelan roles y permisos (custom vs spatie/laravel-permission).
-- Comunicación entre Inertia y Laravel (props por página vs API interna).
-- Modelo inicial de productos (con espacio para variantes futuras).
-- Estrategia de tests (Pest vs PHPUnit — se decide en M1.3).
+## Decisiones arquitectónicas confirmadas
+
+- **Multi-tenant N:N** con pivote `business_user`. Ver ADR 0002.
+- **Alta híbrida** self-service + superadmin de plataforma. Ver ADR 0003.
+- **Roles configurables** con catálogo fijo de permisos. Ver ADR 0004.
+- **Auditoría** de operaciones críticas (no de cada venta). Ver ronda 1.
+
+## Pendiente de decidir (se resolverá en discovery)
+
+- [ ] Cómo se modela la auditoría (custom vs `spatie/laravel-activitylog`).
+- [ ] Cómo se modelan roles y permisos en código (custom vs `spatie/laravel-permission`).
+- [ ] Comunicación entre Inertia y Laravel (props por página vs API interna).
+- [ ] Modelo inicial de productos (con espacio para variantes futuras).
+- [ ] Estrategia de tests (Pest vs PHPUnit — se decide en M1.3).
+- [ ] Flujo de venta (pago mixto, descuentos, propina). Ver ronda 2.
+- [ ] Modelo de inventario (cuándo se descuenta, ajustes manuales). Ver ronda 2.
+- [ ] Política de cancelaciones y devoluciones. Ver ronda 2.
+- [ ] Modelo de impuestos (IVA incluido vs desglosado). Ver ronda 2.
