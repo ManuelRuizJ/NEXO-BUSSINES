@@ -44,3 +44,11 @@ Thumbs.db
 CLAUDE.md
 AGENTS.md
 PROMPT_CONTEXT.md
+
+# ─── Laravel: archivos generados ──────────────────────
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitignore
+/database/*.sqlite
+/database/*.sqlite-journal
+/.phpactor.json
+/.phpunit.cache
