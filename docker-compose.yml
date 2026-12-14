@@ -1,4 +1,35 @@
 services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: nexo-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - nexo-net
+
+  web:
+    image: nginx:1.27-alpine
+    container_name: nexo-web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - nexo-net
+
   db:
     image: postgres:17-alpine
     container_name: nexo-db
@@ -17,7 +48,13 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    networks:
+      - nexo-net
 
 volumes:
   postgres_data:
     driver: local
+
+networks:
+  nexo-net:
+    driver: bridge
