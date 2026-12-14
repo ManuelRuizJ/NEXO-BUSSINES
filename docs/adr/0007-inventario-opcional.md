@@ -21,11 +21,14 @@ Feature flag por negocio: `businesses.tracks_inventory` (boolean, default `true`
 
 **Si `tracks_inventory = true`:**
 - Al registrar venta, `stock` se decrementa en transacción con la venta.
-- Vender sin stock suficiente **se permite** con aviso visual; el usuario
-  confirma y procede. No es bloqueo duro.
+- **Vender sin stock suficiente se permite solo con el permiso `inventory.override`.**
+  Si el usuario no lo tiene, la venta se bloquea con mensaje claro.
+  Si lo tiene, ve un aviso visual y confirma para proceder.
+- El permiso `inventory.override` es asignable por el admin del negocio
+  (modificable como cualquier otro permiso del catálogo).
 - Ajustes manuales de stock van auditados y requieren permiso
-  `inventory.adjust` (modificable por el admin del negocio).
-- Alertas de stock bajo configurables por producto (campo `low_stock_threshold`).
+  `inventory.adjust`.
+- Alertas de stock bajo configurables por producto (`low_stock_threshold`).
 
 ## Alternativas descartadas
 
@@ -43,3 +46,6 @@ Feature flag por negocio: `businesses.tracks_inventory` (boolean, default `true`
 - (−) Migrar de `false` a `true` después: los productos no tienen stock
   inicial. Necesita flujo de inicialización (carga masiva o ajuste manual).
 - (−) UI debe ser clara cuando inventario está apagado para no confundir.
+- (−) Vender sin stock ya no es "siempre permitido": requiere permiso.
+  Esto añade fricción controlada y evita que un cajero sin capacitación
+  venda productos que no existen, pero permite al dueño delegar.
