@@ -30,16 +30,16 @@ graph LR
 - **Multi-tenant N:N** con pivote `business_user`. Ver ADR 0002.
 - **Alta híbrida** self-service + superadmin de plataforma. Ver ADR 0003.
 - **Roles configurables** con catálogo fijo de permisos. Ver ADR 0004.
-- **Auditoría** de operaciones críticas (no de cada venta). Ver ronda 1.
+- **Precios con IVA incluido** en DB, tasa configurable por negocio. Ver ADR 0005.
+- **Ventas MVP:** múltiples métodos de pago (uno por venta), descuento por línea, `sale_payments` desde día 1. Ver ADR 0006.
+- **Inventario opcional por negocio** (feature flag `tracks_inventory`). Ver ADR 0007.
+- **Auditoría** de operaciones críticas (no de cada venta).
 
 ## Pendiente de decidir (se resolverá en discovery)
 
-- [ ] Cómo se modela la auditoría (custom vs `spatie/laravel-activitylog`).
-- [ ] Cómo se modelan roles y permisos en código (custom vs `spatie/laravel-permission`).
-- [ ] Comunicación entre Inertia y Laravel (props por página vs API interna).
-- [ ] Modelo inicial de productos (con espacio para variantes futuras).
-- [ ] Estrategia de tests (Pest vs PHPUnit — se decide en M1.3).
-- [ ] Flujo de venta (pago mixto, descuentos, propina). Ver ronda 2.
-- [ ] Modelo de inventario (cuándo se descuenta, ajustes manuales). Ver ronda 2.
-- [ ] Política de cancelaciones y devoluciones. Ver ronda 2.
-- [ ] Modelo de impuestos (IVA incluido vs desglosado). Ver ronda 2.
+- [ ] Librería de permisos: `spatie/laravel-permission` vs custom.
+- [ ] Modelado de auditoría: `spatie/laravel-activitylog` vs custom.
+- [ ] Comunicación Inertia ↔ Laravel (props por página vs API interna).
+- [ ] Modelo final de productos (con espacio para variantes futuras).
+- [ ] Estrategia de tests: Pest vs PHPUnit.
+- [ ] Flujo detallado de onboarding (formulario, verificación email, seed inicial).

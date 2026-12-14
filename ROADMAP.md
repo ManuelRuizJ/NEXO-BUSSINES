@@ -24,12 +24,11 @@ Objetivo: construir el MVP funcional de Nexo Business con Laravel, React, Inerti
 | M1.3 | Setup técnico: Laravel + Docker + PostgreSQL + CI mínima | pendiente |
 | M1.4 | Autenticación y base multi-tenant | pendiente |
 | M1.5 | Roles, permisos y gestión de usuarios | pendiente |
-| M1.6 | Productos y categorías | pendiente |
-| M1.7 | Inventario y movimientos de stock | pendiente |
-| M1.8 | Ventas (registro, cancelación, consistencia de stock) | pendiente |
-| M1.9 | Reportes básicos y auditoría | pendiente |
-| M1.10 | Endurecimiento: pruebas, seguridad, documentación | pendiente |
-
+| M1.6 | Productos y categorías | ⏳ pendiente |
+| M1.7 | Inventario y movimientos de stock (condicional a `tracks_inventory`) | ⏳ pendiente |
+| M1.8 | Ventas (métodos de pago, descuentos, cancelaciones) | ⏳ pendiente |
+| M1.9 | Reportes básicos y auditoría | ⏳ pendiente |
+| M1.10 | Endurecimiento: pruebas, seguridad, documentación | ⏳ pendiente |
 **Alcance funcional del MVP (confirmado en discovery):**
 - Multi-negocio (SaaS desde el día 1).
 - Auth, roles y permisos por negocio.
@@ -43,6 +42,16 @@ Objetivo: construir el MVP funcional de Nexo Business con Laravel, React, Inerti
 - Clientes y proveedores avanzados, compras.
 - Cancelaciones y devoluciones complejas.
 - Facturación fiscal (CFDI) — no se promete sin diseño explícito.
+
+**Backlog post-MVP confirmado (de discovery):**
+- Pago mixto (múltiples `sale_payments` por venta).
+- Propina registrada en ventas.
+- Validación/upload de comprobantes de transferencia.
+- Descuentos por monto fijo (además de %).
+- Devoluciones parciales.
+- Productos exentos de IVA o con tasa distinta.
+- Variantes de producto (talla/color).
+- Venta por peso / unidad de medida.
 
 ---
 
