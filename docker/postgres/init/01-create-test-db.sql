@@ -1,0 +1,1 @@
+CREATE DATABASE nexo_business_test OWNER nexo;
