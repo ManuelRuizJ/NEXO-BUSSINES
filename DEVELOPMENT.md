@@ -1,74 +1,100 @@
 # DEVELOPMENT — Nexo Business
 
-Guía para levantar, operar y probar el proyecto en entorno local.
+Guía para levantar, operar y probar el proyecto en entorno local con DOcker.
 
 ## Requisitos del sistema
 
 | Herramienta | Versión probada | Notas |
 |---|---|---|
-| PHP | 8.5.13 | Extensiones: pdo_pgsql, mbstring, xml, bcmath, curl, openssl, intl, zip |
+| PHP | 8.5.13 | Solo en necesario si se usa fuera de Docker|
 | Composer | 2.11.3 | |
 | Node.js | 22.x LTS | |
 | npm | 10.x | |
 | Docker | 29.x | |
-| Docker Compose | v5.x | Plugin (docker compose, no docker-compose) |
+| Docker Compose | v5.x | Plugin (`docker compose`) |
 | Fedora | 44 | Compatible con otras distros Linux modernas |
 
-## Primer setup (una sola vez)
 
-    git clone <url-del-repo> nexo-business && cd nexo-business
-    composer install
-    cp .env.example .env
-    php artisan key:generate
-    npm install
-    docker compose up -d
-    docker compose ps           # esperar "Up (healthy)"
-    php artisan migrate
+## Arquitectura de contenedores
 
-## Comandos del día a día
+1. Clonar el repositorio:
+   `git clone https://github.com/ManuelRuizJ/NEXO-BUSSINES.git && cd nexo-business`
+2. Instalar dependencias PHP:
+   `composer install`
+3. Copiar variables de entorno:
+   `cp .env.example .env`
+4. Generar clave de aplicación:
+   `php artisan key:generate`
+5. Instalar dependencias JS:
+   `npm install`
+6. Construir y levantar contenedores:
+   `docker compose up -d --build`
+7. Verificar que la base esté sana:
+   `docker compose ps` (debe decir `Up (healthy)`)
+8. Correr migraciones dentro del contenedor:
+   `docker compose exec app php artisan migrate`
 
-    # Desarrollo (2 terminales)
-    php artisan serve           # backend en http://127.0.0.1:8000
-    npm run dev                 # Vite con hot reload en http://localhost:5173
 
-    # Detener Postgres
-    docker compose down
+## Comandos importantes
 
-    # Logs de Postgres
-    docker compose logs -f db
+- Levantar stack: `docker compose up -d`
+- Detener stack: `docker compose down`
+- Ver logs de la app: `docker compose logs -f app`
+- Ver logs de la DB: `docker compose logs -f db`
+- Ejecutar Artisan: `docker compose exec app php artisan <comando>`
+- Ejecutar Composer: `docker compose exec app composer <comando>`
+- Frontend en caliente (Vite): `npm run dev` (en host o contenedor)
+- Compilar assets: `npm run build`
+
+
 
 ## Base de datos
 
-    php artisan migrate:status     # estado de migraciones
-    php artisan migrate            # aplicar pendientes
-    php artisan migrate:rollback   # revertir última
+- Estado de migraciones: `docker compose exec app php artisan migrate:status`
+- Aplicar migraciones: `docker compose exec app php artisan migrate`
+- Revertir última migración: `docker compose exec app php artisan migrate:rollback`
+- Entrar a psql: `docker compose exec db psql -U nexo -d nexo_business`
+- Listar tablas: `docker compose exec db psql -U nexo -d nexo_business -c '\dt'`
 
-    # Inspeccionar con psql
-    docker compose exec db psql -U nexo -d nexo_business
-    docker compose exec db psql -U nexo -d nexo_business -c '\dt'
+Credenciales de desarrollo (`.env` y `docker-compose.yml`):
+- Host (desde host): `127.0.0.1:5432` / Host (desde contenedor `app`): `db:5432`
+- Base: `nexo_business`
+- Usuario: `nexo`
+- Password: `secret`
 
-Credenciales de desarrollo (definidas en .env y docker-compose.yml):
-- Host: 127.0.0.1:5432
-- Base: nexo_business
-- Usuario: nexo
-- Password: secret
+`docker compose down` conserva datos. Solo `docker compose down -v` borra el volumen.
 
-Los datos sobreviven a docker compose down. Solo docker compose down -v borra el volumen — evítalo salvo que quieras resetear la DB.
 
-## Tests
 
-    php artisan test                       # todos
-    php artisan test --filter=NombreTest   # uno específico
+## Tests y estilo de código
 
-## Convenciones de código
+- Correr todos los tests: `docker compose exec app php artisan test`
+- Correr un test específico: `docker compose exec app php artisan test --filter=NombreTest`
+- Formatear PHP: `docker compose exec app ./vendor/bin/pint`
+- Verificar formato PHP: `docker compose exec app ./vendor/bin/pint --test`
+- Formatear JS/CSS: `npm run format`
+- Verificar formato JS/CSS: `npm run format:check`
 
-- PHP: Pint (vendor/bin/pint) — se configura en M1.3.6.
-- JS/TS: ESLint + Prettier — se configura en M1.3.6.
-- Commits: Conventional Commits en español (feat:, fix:, docs:, build:, etc.).
+
+## Integración continua (CI)
+
+GitHub Actions ejecuta en cada push/PR a `main`:
+1. Pint (`--test`)
+2. Prettier (`format:check`)
+3. `npm run build`
+4. `php artisan test` contra PostgreSQL 17
+
+
+## Convenciones
+
+- PHP: PSR-12 vía Laravel Pint.
+- JS/CSS: Prettier (`.prettierrc`).
+- Commits: Conventional Commits en español (`feat:`, `fix:`, `docs:`, `build:`, `style:`, etc.).
+
+
 
 ## Troubleshooting
 
-- SQLSTATE[08006] could not connect → Postgres aún no listo. docker compose ps debe decir healthy.
-- password authentication failed → .env y docker-compose.yml con credenciales distintas.
-- php: command not found → falta sudo dnf install php-cli.
-- pdo_pgsql no aparece en php -m → falta sudo dnf install php-pgsql.
+- `tempnam(): file created in the system's temporary directory`: permisos en `storage/` y `bootstrap/cache/`. Verifica que `storage` y `bootstrap/cache` pertenezcan a `$USER` en el host y que el contenedor use UID 1000.
+- `SQLSTATE[08006]`: Postgres aún no `healthy`.
+- `password authentication failed`: credenciales distintas entre `.env` y `docker-compose.yml`.

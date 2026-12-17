@@ -19,9 +19,9 @@ Objetivo: construir el MVP funcional de Nexo Business con Laravel, React, Inerti
 
 | # | Milestone | Estado |
 |---|-----------|--------|
-| M1.1 | Bootstrap del repositorio y documentación base | en curso |
-| M1.2 | Discovery: requisitos, arquitectura y modelo de datos aprobados | pendiente |
-| M1.3 | Setup técnico: Laravel + Docker + PostgreSQL + CI mínima | pendiente |
+| M1.1 | Bootstrap del repositorio y documentación base | completado |
+| M1.2 | Discovery: requisitos, arquitectura y modelo de datos aprobados | completado |
+| M1.3 | Setup técnico: Laravel + Docker + PostgreSQL + CI mínima | completado |
 | M1.4 | Autenticación y base multi-tenant | pendiente |
 | M1.5 | Roles, permisos y gestión de usuarios | pendiente |
 | M1.6 | Productos y categorías | ⏳ pendiente |
