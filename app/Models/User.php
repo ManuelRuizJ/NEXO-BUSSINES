@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -31,9 +30,11 @@ class User extends Authenticatable
         ];
     }
 
-    public function businesses(): BelongsToMany
+    public function businesses()
     {
-        return $this->belongsToMany(Business::class)->withTimestamps();
+        return $this->belongsToMany(Business::class)
+            ->withPivot('role_id')
+            ->withTimestamps();
     }
 
     public function belongsToBusiness(Business $business): bool

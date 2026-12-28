@@ -46,7 +46,11 @@ class OnboardingController extends Controller
                 'slug' => $slug,
             ]);
 
-            $request->user()->businesses()->attach($business->id);
+            $ownerRole = $business->roles()->where('is_owner', true)->firstOrFail();
+
+            $request->user()->businesses()->attach($business->id, [
+                'role_id' => $ownerRole->id,
+            ]);
 
             return $business;
         });
