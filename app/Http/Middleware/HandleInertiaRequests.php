@@ -2,31 +2,20 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Business;
+use App\Support\CurrentBusiness;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
-    /**
-     * The root template that is loaded on the first page visit.
-     *
-     * @var string
-     */
     protected $rootView = 'app';
 
-    /**
-     * Determine the current asset version.
-     */
     public function version(Request $request): ?string
     {
         return parent::version($request);
     }
 
-    /**
-     * Define the props that are shared by default.
-     *
-     * @return array<string, mixed>
-     */
     public function share(Request $request): array
     {
         return [
@@ -34,6 +23,43 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'currentBusiness' => fn () => $this->currentBusiness(),
+            'businesses' => fn () => $this->businesses($request),
         ];
+    }
+
+    private function currentBusiness(): ?array
+    {
+        $business = app(CurrentBusiness::class)->get();
+
+        if (! $business) {
+            return null;
+        }
+
+        return [
+            'id' => $business->id,
+            'name' => $business->name,
+            'slug' => $business->slug,
+            'tracks_inventory' => $business->tracks_inventory,
+        ];
+    }
+
+    private function businesses(Request $request): array
+    {
+        $user = $request->user();
+
+        if (! $user) {
+            return [];
+        }
+
+        return $user->businesses()
+            ->orderBy('businesses.name')
+            ->get()
+            ->map(fn (Business $business) => [
+                'id' => $business->id,
+                'name' => $business->name,
+                'slug' => $business->slug,
+            ])
+            ->all();
     }
 }

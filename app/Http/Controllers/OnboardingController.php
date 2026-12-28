@@ -5,9 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Business;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class OnboardingController extends Controller
 {
@@ -17,7 +18,7 @@ class OnboardingController extends Controller
             return redirect()->route('dashboard');
         }
 
-        return response('Onboarding: crea tu primer negocio (formulario llega en M1.4.4)');
+        return Inertia::render('Onboarding/Create');
     }
 
     public function store(Request $request): RedirectResponse

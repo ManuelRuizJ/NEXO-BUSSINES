@@ -13,6 +13,11 @@ Versionado basado en [SemVer](https://semver.org/lang/es/).
 - Configuración de formato con Laravel Pint (PHP) y Prettier (JS/CSS).
 - Pipeline de CI con GitHub Actions: Pint, Prettier, build de assets y tests contra PostgreSQL.
 - Pruebas base en verde ejecutadas dentro de Docker.
+- Autenticación completa con Laravel Breeze (React + TypeScript + Inertia).
+- Dashboard y Onboarding como páginas Inertia reales.
+- Props compartidas `currentBusiness` y `businesses` en `HandleInertiaRequests`.
 
 ### Fixed
 - Alineación de UID/GID del contenedor PHP con el host para evitar errores `tempnam()` por permisos en `storage/`.
+- `CurrentBusiness` registrado como singleton para compartir instancia entre middleware, controladores y `BusinessScope`.
+- Rutas multi-tenant restauradas tras la instalación de Breeze.

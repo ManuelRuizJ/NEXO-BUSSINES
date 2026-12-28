@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\CurrentBusiness;
-use Illuminate\Http\Response;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function __invoke(CurrentBusiness $currentBusiness): Response
+    public function __invoke(): Response
     {
-        $business = $currentBusiness->get();
-
-        return response("Dashboard de: {$business->name}");
+        return Inertia::render('Dashboard');
     }
 }

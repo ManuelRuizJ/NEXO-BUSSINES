@@ -39,7 +39,7 @@ graph LR
 
 - [ ] Librería de permisos: `spatie/laravel-permission` vs custom.
 - [ ] Modelado de auditoría: `spatie/laravel-activitylog` vs custom.
-- [ ] Comunicación Inertia ↔ Laravel (props por página vs API interna).
+- [x] Comunicación Inertia ↔ Laravel (props por página vs API interna).
 - [ ] Modelo final de productos (con espacio para variantes futuras).
-- [ ] Estrategia de tests: Pest vs PHPUnit.
+- [x] Estrategia de tests: Pest vs PHPUnit.
 - [ ] Flujo detallado de onboarding (formulario, verificación email, seed inicial).
